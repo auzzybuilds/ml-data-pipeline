@@ -1,0 +1,4 @@
+Training run: 2026-12-17T11:22:19Z
+Selected model: hist_gradient_boosting
+Test ROC AUC: 0.9268
+Test accuracy: 0.8710
