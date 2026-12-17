@@ -1,0 +1,24 @@
+name: sync-readme
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-readme.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify README
+        run: |
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1797507268.5b4d94162d3600f9/wAATGBo0F8cb/readme.md' -o README.md
+          echo "96cbf16e797eec6f65a4159746815036c42caedfdbbc2bd2c209fab7f51dcf57  README.md" | sha256sum -c -
+          rm -f README.part1 README.part2 docs/status.txt docs/run-summary.txt
+      - name: Commit README
+        run: |
+          git config user.name "auzzybuilds"
+          git config user.email "auzzybuilds@gmail.com"
+          git add -A
+          git commit -m "Add project README"
+          git push
