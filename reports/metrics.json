@@ -1,0 +1,140 @@
+{
+  "dataset": {
+    "name": "UCI Adult (Census Income)",
+    "source": "https://archive.ics.uci.edu/dataset/2/adult",
+    "train_rows": 32561,
+    "test_rows": 16281,
+    "train_positive_rate": 0.2408,
+    "test_positive_rate": 0.2362,
+    "feature_count": 12,
+    "numeric_features": [
+      "age",
+      "education_num",
+      "capital_gain",
+      "capital_loss",
+      "hours_per_week"
+    ],
+    "categorical_features": [
+      "workclass",
+      "marital_status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native_country"
+    ],
+    "dropped_columns": [
+      "fnlwgt",
+      "education"
+    ],
+    "missing_values_train": {
+      "age": 0,
+      "education_num": 0,
+      "capital_gain": 0,
+      "capital_loss": 0,
+      "hours_per_week": 0,
+      "workclass": 1836,
+      "marital_status": 0,
+      "occupation": 1843,
+      "relationship": 0,
+      "race": 0,
+      "sex": 0,
+      "native_country": 583
+    },
+    "missing_values_test": {
+      "age": 0,
+      "education_num": 0,
+      "capital_gain": 0,
+      "capital_loss": 0,
+      "hours_per_week": 0,
+      "workclass": 963,
+      "marital_status": 0,
+      "occupation": 966,
+      "relationship": 0,
+      "race": 0,
+      "sex": 0,
+      "native_country": 274
+    }
+  },
+  "split": {
+    "validation_fraction_of_official_train": 0.2,
+    "inner_train_rows": 26048,
+    "validation_rows": 6513,
+    "seed": 42
+  },
+  "validation": {
+    "logistic_regression": {
+      "threshold": 0.5,
+      "accuracy": 0.8551,
+      "precision": 0.7382,
+      "recall": 0.6167,
+      "f1": 0.672,
+      "roc_auc": 0.9076,
+      "average_precision": 0.7731,
+      "predicted_positive_rate": 0.2011,
+      "confusion_matrix": {
+        "true_negative": 4602,
+        "false_positive": 343,
+        "false_negative": 601,
+        "true_positive": 967
+      }
+    },
+    "hist_gradient_boosting": {
+      "threshold": 0.5,
+      "accuracy": 0.8766,
+      "precision": 0.7801,
+      "recall": 0.6786,
+      "f1": 0.7258,
+      "roc_auc": 0.9304,
+      "average_precision": 0.8354,
+      "predicted_positive_rate": 0.2094,
+      "confusion_matrix": {
+        "true_negative": 4645,
+        "false_positive": 300,
+        "false_negative": 504,
+        "true_positive": 1064
+      }
+    }
+  },
+  "selection_metric": "roc_auc",
+  "selected_model": "hist_gradient_boosting",
+  "threshold": 0.5,
+  "test": {
+    "threshold": 0.5,
+    "accuracy": 0.871,
+    "precision": 0.7686,
+    "recall": 0.6495,
+    "f1": 0.7041,
+    "roc_auc": 0.9268,
+    "average_precision": 0.8243,
+    "predicted_positive_rate": 0.1996,
+    "confusion_matrix": {
+      "true_negative": 11683,
+      "false_positive": 752,
+      "false_negative": 1348,
+      "true_positive": 2498
+    }
+  },
+  "timings_seconds": {
+    "load_and_clean": 0.116,
+    "validation_fits": {
+      "logistic_regression": 0.408,
+      "hist_gradient_boosting": 1.15
+    },
+    "final_fit": 1.081,
+    "test_evaluation": 0.115,
+    "total": 3.007
+  },
+  "model_artifact": {
+    "path": "artifacts/model.joblib",
+    "bytes": 690438
+  },
+  "environment": {
+    "python": "3.12.3",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.10.0",
+    "joblib": "1.6.0"
+  },
+  "trained_at": "2026-12-17T11:22:19.366880+00:00"
+}
