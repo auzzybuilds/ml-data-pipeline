@@ -4,4 +4,4 @@ End-to-end tabular ML project: download a real public dataset, clean and featuri
 
 ## Results from the real run
 
-Run on 2026-12-17 with Python 3.12.3.
+Run on 2026-12-17 with Python 3.12.3, pandas 3.1.2, NumPy 2.5.5, scikit-learn 1.10.0.
