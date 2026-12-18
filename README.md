@@ -103,3 +103,7 @@ ml-data-pipeline/
 ├── pyproject.toml
 └── .github/workflows/ci.yml
 ```
+
+## License
+
+MIT © 2026 Auzzy. See [LICENSE](LICENSE).
